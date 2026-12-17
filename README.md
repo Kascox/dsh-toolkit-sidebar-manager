@@ -1,36 +1,48 @@
-# 侧栏管理器 · Sidebar Manager
+# 侧栏管理器
 
-`dsh-toolkit-sidebar-manager` · DeepSeek Harness 0.3.0-rc.2
+在侧边栏「更多 → 管理侧栏」中显示、隐藏或上下移动面板入口，把常用面板放到顺手的位置，也可以一键恢复默认布局。
 
-在 DSH 插件管理中按包名添加并启用。打开**侧栏 → 更多 → 管理侧栏**：
+## 功能与行为
 
-- 取消勾选可隐藏面板入口，重新勾选即可恢复。隐藏不会卸载插件。
-- 用 ↑ / ↓ 移动入口。「插件」入口不参与隐藏和排序。
-- 「恢复默认顺序并显示全部」会重置所有工作区共用的布局。首次使用沿用现有固定状态。
+- 取消勾选即可隐藏面板入口，重新勾选即可恢复；隐藏入口不会卸载对应插件。
+- 使用 ↑ / ↓ 调整面板顺序；「插件」入口不参与隐藏和排序。
+- 「恢复默认顺序并显示全部」可一键重置。布局在同一浏览器来源的所有工作区共用，并保存在本地浏览器存储中。
+- 只读写面板 ID 的顺序和隐藏列表，不读取会话、文件或工作区路径，不发起网络请求。
 
-布局只在同一浏览器来源的本地存储中保存面板 ID 的顺序和隐藏列表，不读取会话、文件或工作区路径，不发起网络请求。禁用时恢复启用前的固定状态和宿主顺序；如需清除自定义布局，先重置再禁用。
+## 使用
 
-排序依赖此版本的侧栏内部接口。接口缺失时仅提供宿主固定操作；本地存储不可用时更改仅在当前页面生效。请勿同时启用多个控制侧栏排序的插件。
+1. 打开侧栏 → 更多 → 管理侧栏。
+2. 取消或勾选面板以隐藏或恢复入口，用 ↑ / ↓ 调整顺序。
+3. 需要回到初始布局时，点击「恢复默认顺序并显示全部」。
 
-## English
+## 注意事项
 
-Add and enable the package by name in DSH Plugins. Open **Sidebar → More → Manage sidebar**. Uncheck a launcher to hide it without uninstalling its plugin. Check it again to restore it. Use ↑ / ↓ to reorder launchers. Plugins stays fixed. **Reset order and show all** affects all workspaces.
+- 排序依赖 DSH 0.3.0-rc.2 的侧栏内部接口；接口缺失时只保留宿主提供的固定操作。
+- 不要同时启用多个控制侧栏排序的插件。停用本插件会恢复启用前的固定状态和宿主顺序；如需丢弃自定义布局，请先重置再停用。
+- 本地存储不可用时，更改仅在当前页面有效。
 
-The first run respects existing pins. Only ordered and hidden panel IDs are stored in browser local storage for this origin. No session, file or workspace path access and no network requests. Disabling restores the host order and previous pins; reset before disabling to discard customizations.
+## 安装
 
-Sorting uses version-specific sidebar internals. If unavailable, only host pin controls remain. When storage is unavailable, changes last for this page only. Do not run multiple sidebar ordering plugins together.
-
-## 验证 · Verification
+在 DSH 的「插件 → 添加插件」中填入 `github:Kascox/dsh-toolkit-sidebar-manager`，或下载 [v0.1.0 安装包](https://github.com/Kascox/dsh-toolkit-sidebar-manager/releases/tag/v0.1.0) 后本地安装。DSH 桌面版和 CLI 均使用对应的插件添加入口；命令行示例：
 
 ```sh
-node --test test/*.test.mjs
-npm pack --dry-run --ignore-scripts --workspaces=false
+dsh plugin --profile <profile> add github:Kascox/dsh-toolkit-sidebar-manager
 ```
 
-## GitHub 安装 · DSH 0.3.0-rc.2
+启用后刷新界面。如存在同功能旧版，请勿同时启用。
 
-在插件页添加 `github:Kascox/dsh-toolkit-sidebar-manager`，启用后刷新。也可下载 [v0.1.0 安装包](https://github.com/Kascox/dsh-toolkit-sidebar-manager/releases/tag/v0.1.0)。请勿与同功能旧版同时启用。
+## 兼容性与许可
 
-命令行：`dsh plugin --profile <profile> add github:Kascox/dsh-toolkit-sidebar-manager`。
+- 适用版本：DSH 0.3.0-rc.2。
+- 开源协议：MIT。
+- 验证说明：已通过本地自动化测试；尚未在全新的 DSH 桌面配置中实际安装验收。
+- 项目主页：https://github.com/Kascox/dsh-toolkit-sidebar-manager
 
-MIT License · 社区插件，非官方出品。
+## 从源码验证
+
+包内已包含运行所需文件。需要从源码检查时，在包目录运行（Node.js 22+）：
+
+```sh
+npm install --workspaces=false --ignore-scripts
+npm test
+```
